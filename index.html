@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Netflix Clone | StreamFlix</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>STREAMFLIX</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#">TV Shows</a>
+                <a href="#">Movies</a>
+                <a href="#">New & Popular</a>
+                <a href="#">My List</a>
+            </div>
+            <div class="nav-right">
+    <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
+     <i class="fa-solid fa-bell "></i>
+    <div class="user-icon" style="cursor: pointer;">
+        <i class="fas fa-user-circle"></i>
+    </div>
+
+    <div class="user-menu" id="userMenu" style="display: none;">
+        <div class="user-profile">
+            <i class="fas fa-user-circle"></i>
+            <span id="userNameDisplay"></span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="user-dropdown">
+            <div class="dropdown-item" id="profileBtn">
+                <i class="fas fa-user"></i> My Profile
+            </div>
+            <div class="dropdown-item" id="myListBtn">
+                <i class="fas fa-list"></i> My List
+            </div>
+            <div class="dropdown-item logout-item" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </nav>
+
+     <!-- Login/Register Modal -->
+<div class="auth-modal" id="authModal">
+    <div class="auth-container">
+        <div class="auth-close" id="closeAuth">&times;</div>
+        
+        <!-- Login Form -->
+        <div class="auth-form login-form" id="loginForm">
+            <h2>Sign In</h2>
+            <p class="auth-subtitle">to continue to StreamFlix</p>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+            </div>
+            <button class="auth-btn" id="loginBtn">Sign In</button>
+            <p class="auth-switch">
+                Don't have an account? 
+                <span class="switch-link" id="showRegister">Sign Up now</span>
+            </p>
+        </div>
+        
+        <!-- Register Form -->
+        <div class="auth-form register-form" id="registerForm" style="display: none;">
+            <h2>Sign Up</h2>
+            <p class="auth-subtitle">Create your account</p>
+            <div class="input-group">
+               <i class="fa-solid fa-user"></i>
+                <input type="text" id="regName" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+             <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="regEmail" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+               <i class="fa-solid fa-lock"></i> 
+                <input type="password" id="regPassword" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-check-circle"></i>
+                <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+            </div>
+            <button class="auth-btn" id="registerBtn">Sign Up</button>
+            <p class="auth-switch">
+                Already have an account? 
+                <span class="switch-link" id="showLogin">Sign In</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Logged In User Menu -->
+<div class="user-menu" id="userMenu" style="display: none;">
+    <div class="user-profile">
+        <i class="fas fa-user-circle"></i>
+        <span id="userNameDisplay"></span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-item" id="profileBtn">
+            <i class="fas fa-user"></i> My Profile
+        </div>
+        <div class="dropdown-item" id="myListBtn">
+            <i class="fas fa-list"></i> My List
+        </div>
+        <div class="dropdown-item logout-item" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification for Auth -->
+<div id="authToast" class="toast-message"></div>
+
+    <!-- Hero Section (Featured Movie) -->
+    <section class="hero" id="heroSection">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">STRANGER THINGS</h1>
+            <p class="hero-description" id="heroDesc">A group of young friends witness supernatural forces and uncover dark secrets in their small town.</p>
+            <div class="hero-buttons">
+                <button class="btn-play" id="playBtn"><i class="fas fa-play"></i> Play</button>
+                <button class="btn-mylist" id="mylistBtn"><i class="fas fa-plus"></i> My List</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Movie Rows -->
+    <div class="movie-rows-container">
+        <!-- Row 1: Trending Now -->
+        <div class="movie-row">
+            <h2 class="row-title">
+            <i class="fa-solid fa-star" style="color: rgb(233, 135, 43);"></i>    
+                Trending Now</h2>
+            <div class="row-scroll">
+                <div class="movie-card" data-title="Stranger Things" data-year="2022" data-rating="TV-14" data-desc="A group of kids uncover supernatural mysteries in Hawkins.">
+                    <img src="images/stranger_things.jpg" alt="Stranger Things">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Wednesday" data-year="2022" data-rating="TV-14" data-desc="Wednesday Addams solves mysteries at Nevermore Academy.">
+                    <img src="images/wednesday.jpg" alt="Wednesday">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="The Witcher" data-year="2021" data-rating="TV-MA" data-desc="Geralt of Rivia, a mutated monster hunter, fights destiny.">
+                    <img src="images/the_witcher.jpg" alt="The Witcher">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Money Heist" data-year="2021" data-rating="TV-MA" data-desc="A criminal mastermind plans the biggest heist in recorded history.">
+                    <img src="https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg" alt="Money Heist">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Retribution" data-year="2021" data-rating="TV-MA">
+                    <img src="https://image.tmdb.org/t/p/w500/oUmmY7QWWn7OhKlcPOnirHJpP1F.jpg" alt="Retribution">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="All of us are dead" data-year="2020" data-rating="TV-MA" data-desc="The reign of Queen Elizabeth II.">
+                    <img src="images/all_of_us_dead.jpg" alt="All of us are Dead">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="The BA***Bd of bollywood" data-year="2025">
+                    <img src="images/badass.jpg" alt="Badass of bollywood">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Popular on StreamFlix -->
+        <div class="movie-row">
+            <h2 class="row-title">
+            <i class="fa-solid fa-star" style="color: rgb(233, 135, 43);"></i>  
+                Popular on StreamFlix</h2>
+            <div class="row-scroll">
+                <div class="movie-card" data-title="Dhurandhar" data-year="2025" data-rating="TV-MA" data-desc="A missing child sets four families on a mind-bending time travel journey.">
+                    <img src="images/dhurrandhar.jpg" alt="dhurandhar">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Bridgerton" data-year="2020" data-rating="TV-MA" data-desc="A missing child sets four families on a mind-bending time travel journey.">
+                    <img src="images/dark.jpg" alt="dark">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Friends" data-year="2022" data-rating="TV-MA" >
+                    <img src="images/friends.jpg" alt="Friends">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Dark Water" data-year="2021" data-rating="TV-MA" >
+                    <img src="images/kaala_paani.jpg" alt="Kaala Pani">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Kota Factory" data-year="2021" data-rating="TV-14" >
+                    <img src="images/kota_factory.jpg" alt="Kota Factory">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="The Haunting of Hill house " data-year="2022" data-rating="TV-14" >
+                    <img src="images/hauntingodhill.webp" alt="Haunting of the hills">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="The Vampire Daires " data-year="2009" data-rating="TV-14" >
+                    <img src="images/vampiredaires.jpg" alt="The vampire Daires">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3: Best hindi series -->
+        <div class="movie-row">
+            <h2 class="row-title">
+            <i class="fa-solid fa-fire" style="color: rgb(233, 135, 43);"></i>
+                 Best Hindi Series</h2>
+            <div class="row-scroll">
+                <div class="movie-card" data-title="taskaree" data-year="2025" data-rating="PG-13">
+                    <img src="images/Taksaree.jpg" alt="Taskaree">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Delhi Crime" data-year="2025" data-rating="TV-MA" >
+                    <img src="images/Delhi_crime.jpg" alt="Delhi Crime">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Avatar" data-year="2024" >
+                    <img src="images/avatar.webp" alt="Avatar">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Dabba Cartel" data-year="2024">
+                    <img src="images/Dabba_cartel.jpg" alt="Dabba Cartel">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="The Railway man" data-year="2024">
+                    <img src="images/do.jpg" alt="The Railway Man">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="Mismatched" data-year="2024">
+                    <img src="images/mismatched.webp" alt="Mismatched">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="movie-card" data-title="The BA***Bd of bollywood" data-year="2025">
+                    <img src="images/badass.jpg" alt="Badass of bollywood">
+                    <div class="card-overlay">
+                        <i class="fas fa-play circle-play"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Movie Details -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Movie Title</h2>
+            <p><span id="modalYear"></span> | <span id="modalRating"></span></p>
+            <p id="modalDesc">Description here</p>
+            <button class="modal-play"><i class="fas fa-play"></i> Play Now</button>
+        </div>
+    </div>
+
+  
+    <div id="toastMsg" class="toast">Added to My List</div>
+
+    <footer class="footer">
+        <p>© 2026 StreamFlix — Netflix-inspired clone | All rights reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
